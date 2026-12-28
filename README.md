@@ -33,7 +33,8 @@ uv run python -m bsforecast run --config experiments/y9c_top4/config.yaml
 open outputs/y9c_top4/REPORT.md                 # tables + figures/ PNGs
 uv run python -m bsforecast report --config experiments/y9c_top4/config.yaml        # re-plot without re-forecasting
 uv run python -m bsforecast run --config experiments/y9c_top4/config.yaml --models timestral arima   # partial re-run
-uv run pytest && uv run ruff check .
+uv run pytest tests/test_core.py # synthetic fixture tests; no --run-timestral
+uv run ruff check .
 ```
 
 Timestral weights (~0.8 GB) download from the Hugging Face Hub on first use (not gated). 209M
@@ -173,6 +174,12 @@ Then run `uv run python -m bsforecast run --config experiments/my_run/config.yam
 * **SEC EDGAR (earnings domain) needs `SEC_USER_AGENT`.** SEC's fair-access policy requires a User-Agent with
   your name and a contact email. Set it in your shell (never commit it), e.g.
   `export SEC_USER_AGENT="Your Name you@example.com"`. The earnings loader raises a clear error if it is unset.
+
+## Development and CI
+
+The [CPU fixture workflow](.github/workflows/ci.yml) installs locked dependencies, runs Ruff lint and the existing synthetic core tests. It does not download Timestral model weights or query FDIC, FRED or SEC. The broader model run remains opt-in and subject to the model-weight terms below.
+
+[Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)
 
 ## License note
 
